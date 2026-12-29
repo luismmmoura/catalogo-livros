@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>O Meu Catálogo de Livros</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#1a5276">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root {
     --azul: #1a5276; --roxo: #5b2c6f; --fundo: #f4f6f7; --cartao: #ffffff;
@@ -48,7 +53,6 @@
   .card-autor { font-size: 0.8em; margin-top: 2px; }
   .autor-btn { color: var(--azul); font-weight: 600; font-style: normal; text-decoration: underline; }
   
-  /* Botão flutuante ↑ Topo */
   #btn-topo { display: none; position: fixed; bottom: 20px; right: 18px; z-index: 30; width: 44px; height: 44px; border-radius: 50%; background: #1a5276; color: #fff; border: none; font-size: 1.3em; font-weight: bold; box-shadow: 0 3px 10px rgba(0,0,0,0.3); cursor: pointer; }
   
   #modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.7); overflow-y: auto; padding: 14px; }
@@ -115,13 +119,11 @@ function init() {
     renderizar();
   });
 
-  // Mostrar/esconder botão flutuante ↑ Topo ao fazer scroll
   window.addEventListener('scroll', () => {
     const btnTopo = document.getElementById('btn-topo');
     btnTopo.style.display = (window.scrollY > 300) ? 'block' : 'none';
   });
 
-  // Fechar ficha do livro com o gesto/botão Voltar nativo do Android
   window.addEventListener('popstate', () => {
     if (modalAberto) {
       document.getElementById('modal').style.display = 'none';
@@ -242,6 +244,10 @@ function fecharModal() {
   if (history.state && history.state.ficha) {
     history.back();
   }
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
 }
 
 init();
