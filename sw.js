@@ -1,4 +1,4 @@
-const CACHE_NAME = 'catalogo-livros-v2-5';
+const CACHE_NAME = 'catalogo-livros-v2-6';
 const FICHEIROS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {
